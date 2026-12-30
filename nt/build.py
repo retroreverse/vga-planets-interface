@@ -14,7 +14,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-SRC, OBJ, OUT, REF, PREFIX = (HERE / n for n in ('src', 'obj', 'out', 'ref', '.wine'))
+SRC = HERE.parent / 'src'
+OBJ, OUT, REF, PREFIX = (HERE / n for n in ('obj', 'out', 'ref', '.wine'))
 INC, LIB = HERE / 'vendor/inc', HERE / 'vendor/lib'     # Worldgroup headers; import libraries made by Borland's IMPLIB
 DEDOS = Path.home().joinpath('agent/dedos')
 BC = DEDOS / 'research/nt-gsbl/toolchain/BC5'

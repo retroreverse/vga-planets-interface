@@ -52,7 +52,11 @@ struct vpgame *gp;                  /* current game */
 struct vpgame *games;
 struct vpuser *pl;                  /* current user */
 struct vpuser *players;
+#ifdef GCWINNT
+CHAR expdat[1636];                  /* date a demo code expires; also lines of the error log */
+#else
 CHAR expdat[618];                   /* date a demo code expires; also lines of the error log */
+#endif
                                     /*   (size inferred from the next variable) */
 CHAR *mailbuf;                      /* text being edited, of the current user */
 CHAR *mailbufs;
@@ -2253,6 +2257,11 @@ vpdwn(INT code)                     /* tagspec handler: a file for the user */
      setmbk(vpmb);
      set_pointer(usrnum);
      switch (code) {
+#ifdef GCWINNT
+     case TSHVIS:
+          rc=1;
+          break;
+#endif
      case TSHDSC:
           sprintf(tshmsg,"file %s",ftgptr->tagspc);
           break;
@@ -2264,7 +2273,9 @@ vpdwn(INT code)                     /* tagspec handler: a file for the user */
                sprintf(tshmsg,"%s%s",gp->datpath,ftgptr->tagspc);
           }
           strcpy(ftfscb->fname,ftgptr->tagspc);
+#ifndef GCWINNT
      case TSHVIS:                       /* falls through */
+#endif
           rc=1;
           break;
      case TSHFIN:
@@ -2396,7 +2407,11 @@ VOID EXPORT
 check_batch(INT num)                /* write TSGVGAPI.BAT for the cleanup, or CHANGE.BAT for one game */
 {
      INT i,change,j,first,last;
+#ifdef GCWINNT
+     CHAR digits[104];
+#else
      CHAR digits[3];
+#endif
      CHAR line[220];
      CHAR text[80];
      CHAR comp[11];

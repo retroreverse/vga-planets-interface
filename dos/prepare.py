@@ -12,7 +12,7 @@ import os, re, shutil, time, zipfile
 from dos import MOUNTS, RESEARCH, SDK
 
 HERE = Path(__file__).resolve().parent
-SRC, OBJ, REF, OUT = HERE / 'SRC', HERE / 'obj', HERE / 'ref', HERE / 'out'
+SRC, OBJ, REF, OUT = HERE.parent / 'src', HERE / 'obj', HERE / 'ref', HERE / 'out'
 ARCHIVE = Path.home().joinpath('Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/VGA Planets Interface/'
                'VGA Planets Interface - TSGVGAPI 3.3D DOS.zip')
 DLL = 'TSGVGAPI.DLL'
