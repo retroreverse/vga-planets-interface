@@ -7,7 +7,7 @@ No window, no sound; nothing but the batch file runs.
 import os, subprocess
 from pathlib import Path
 
-RESEARCH = Path.home().joinpath('agent/dedos/research')
+RESEARCH = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research'
 SDK = Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/dos/unpacked/GALSRC')     # Worldgroup 3.00 DOS SDK
 MOUNTS = {
     'b': RESEARCH / 'elwynor-rebuilds/DialSoft-HotKeys/I/BC5',
